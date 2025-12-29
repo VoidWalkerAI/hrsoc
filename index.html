@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Holy Resurrection Serbian Orthodox Church – Steubenville</title>
+
+<style>
+:root {
+  --bg:#0b1220;
+  --card:#0b1526;
+  --card2:#0a1322;
+  --text:#f8fafc;
+  --muted:#c7d2fe;
+  --border:rgba(255,255,255,0.12);
+  --accent:#7dd3fc;
+  --accent2:#34d399;
+  --danger:#fb7185;
+  --radius:18px;
+  --shadow:0 12px 30px rgba(0,0,0,.35);
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-size:clamp(17px,2.2vw,19px);
+  line-height:1.55;
+}
+
+header {
+  padding:16px;
+  border-bottom:1px solid var(--border);
+}
+
+header h1 {
+  margin:0;
+  font-size:1.15rem;
+}
+
+header .sub {
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+main {
+  max-width:900px;
+  margin:auto;
+  padding:16px 16px 96px;
+  display:grid;
+  gap:16px;
+}
+
+.card {
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+
+.card h2 {
+  margin:0 0 6px;
+  font-size:.85rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.actions {
+  display:grid;
+  gap:12px;
+}
+
+.btn {
+  min-height:56px;
+  font-size:17px;
+  font-weight:700;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  cursor:pointer;
+}
+
+.btn.primary {
+  background:linear-gradient(135deg,rgba(125,211,252,.28),rgba(52,211,153,.24));
+  border-color:rgba(125,211,252,.45);
+}
+
+.btn.danger {
+  background:rgba(251,113,133,.18);
+  border-color:rgba(251,113,133,.45);
+}
+
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px;
+  background:rgba(255,255,255,.04);
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.label {
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.value {
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+footer {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(11,18,32,.9);
+  border-top:1px solid var(--border);
+  padding:12px;
+}
+
+footer .actions {
+  max-width:900px;
+  margin:auto;
+  grid-template-columns:1fr 1fr 1fr;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Holy Resurrection Serbian Orthodox Church</h1>
+  <div class="sub">Steubenville, Ohio • Divine Liturgy • Community</div>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Watch & Worship</h2>
+
+  <div class="actions">
+    <a class="btn primary"
+       href="https://www.facebook.com/HRSOCSteubenville"
+       target="_blank" rel="noreferrer">
+       ▶ Watch Live on Facebook
+    </a>
+
+    <a class="btn"
+       href="https://www.facebook.com/HRSOCSteubenville/videos"
+       target="_blank" rel="noreferrer">
+       🗂 Recent Services
+    </a>
+  </div>
+
+  <p class="label" style="margin-top:10px;">
+    Services are streamed on the church’s official Facebook page.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Service Information</h2>
+
+  <div class="info-row">
+    <div>
+      <div class="label">Sunday Divine Liturgy</div>
+      <div class="value">10:00 AM</div>
+    </div>
+    <div class="label">Weekly</div>
+  </div>
+
+  <div class="info-row">
+    <div>
+      <div class="label">Address</div>
+      <div class="value">528 N 4th St, Steubenville, OH</div>
+    </div>
+    <a class="label"
+       href="https://maps.google.com/?q=528%20N%204th%20St%20Steubenville%20OH"
+       target="_blank">Directions</a>
+  </div>
+
+  <div class="info-row">
+    <div>
+      <div class="label">Phone</div>
+      <div class="value">(740) 282-4463</div>
+    </div>
+    <div class="label">Office / Parish</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Quick Actions</h2>
+
+  <div class="actions">
+    <button class="btn">📅 Events</button>
+    <button class="btn">☎ Contact</button>
+    <button class="btn danger">❤ Give / Donate</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="actions">
+    <button class="btn">Home</button>
+    <a class="btn"
+       href="https://www.facebook.com/HRSOCSteubenville"
+       target="_blank">Watch</a>
+    <a class="btn" href="tel:+17402824463">Call</a>
+  </div>
+</footer>
+
+</body>
+</html>
