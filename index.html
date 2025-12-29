@@ -1,221 +1,637 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>Holy Resurrection Serbian Orthodox Church – Steubenville</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Holy Resurrection Serbian Orthodox Church — Steubenville, OH</title>
 
-<style>
-:root {
-  --bg:#0b1220;
-  --card:#0b1526;
-  --card2:#0a1322;
-  --text:#f8fafc;
-  --muted:#c7d2fe;
-  --border:rgba(255,255,255,0.12);
-  --accent:#7dd3fc;
-  --accent2:#34d399;
-  --danger:#fb7185;
-  --radius:18px;
-  --shadow:0 12px 30px rgba(0,0,0,.35);
-  font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-}
+  <style>
+    :root{
+      /* --- spacing + type --- */
+      --radius: 18px;
+      --pad: 18px;
+      --gap: 14px;
 
-* { box-sizing:border-box; }
+      /* Default (Dark) theme values */
+      --bg: #0b1220;
+      --bg2: #0f1a2f;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.10);
 
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-size:clamp(17px,2.2vw,19px);
-  line-height:1.55;
-}
+      /* High-contrast text */
+      --text: #f2f6ff;
+      --muted: rgba(242,246,255,0.78);
+      --soft: rgba(242,246,255,0.62);
 
-header {
-  padding:16px;
-  border-bottom:1px solid var(--border);
-}
+      /* accents */
+      --accent: #55d6ff;
+      --accent2: #6ef3c5;
+      --danger: #ff6b6b;
+      --donate: #ffb3c7;
 
-header h1 {
-  margin:0;
-  font-size:1.15rem;
-}
+      /* buttons */
+      --btn: rgba(255,255,255,0.10);
+      --btnHover: rgba(255,255,255,0.16);
+      --shadow: 0 14px 40px rgba(0,0,0,0.35);
 
-header .sub {
-  color:var(--muted);
-  font-size:.9rem;
-}
+      /* safe zones */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 18px);
 
-main {
-  max-width:900px;
-  margin:auto;
-  padding:16px 16px 96px;
-  display:grid;
-  gap:16px;
-}
+      /* typography scaling */
+      --base: 17px;  /* tuned for older eyes */
+      --h1: 22px;
+      --h2: 16px;
+      --small: 14px;
+    }
 
-.card {
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:16px;
-}
+    /* Light theme override */
+    [data-theme="light"]{
+      --bg: #f6f7fb;
+      --bg2: #ffffff;
+      --card: rgba(10,20,40,0.04);
+      --card2: rgba(10,20,40,0.06);
+      --border: rgba(10,20,40,0.10);
 
-.card h2 {
-  margin:0 0 6px;
-  font-size:.85rem;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-}
+      --text: #0f172a;
+      --muted: rgba(15,23,42,0.75);
+      --soft: rgba(15,23,42,0.60);
 
-.actions {
-  display:grid;
-  gap:12px;
-}
+      --btn: rgba(10,20,40,0.06);
+      --btnHover: rgba(10,20,40,0.10);
+      --shadow: 0 14px 40px rgba(15,23,42,0.10);
+    }
 
-.btn {
-  min-height:56px;
-  font-size:17px;
-  font-weight:700;
-  border-radius:16px;
-  border:1px solid var(--border);
-  background:rgba(255,255,255,.08);
-  color:#fff;
-  cursor:pointer;
-}
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(85,214,255,0.22), transparent 55%),
+                  radial-gradient(900px 700px at 95% 15%, rgba(110,243,197,0.14), transparent 55%),
+                  linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-size: var(--base);
+      line-height: 1.35;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
 
-.btn.primary {
-  background:linear-gradient(135deg,rgba(125,211,252,.28),rgba(52,211,153,.24));
-  border-color:rgba(125,211,252,.45);
-}
+    a{ color: inherit; }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: calc(14px + var(--safe-top)) 14px 18px;
+    }
 
-.btn.danger {
-  background:rgba(251,113,133,.18);
-  border-color:rgba(251,113,133,.45);
-}
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 10px 2px;
+    }
+    .brand{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      min-width: 0;
+    }
+    .logo{
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+      overflow:hidden;
+    }
+    .logo span{
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      opacity: 0.92;
+    }
+    .brand h1{
+      margin:0;
+      font-size: var(--h1);
+      letter-spacing: 0.2px;
+      line-height: 1.12;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .brand p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: var(--small);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
 
-.info-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:12px;
-  background:rgba(255,255,255,.04);
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.08);
-}
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding-top: 2px;
+      flex: 0 0 auto;
+    }
+    .toggle{
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 650;
+      box-shadow: var(--shadow);
+    }
+    .toggle:active{ transform: translateY(1px); }
+    .toggle:hover{ background: var(--btnHover); }
 
-.label {
-  color:var(--muted);
-  font-size:.85rem;
-}
+    .grid{
+      display:grid;
+      gap: var(--gap);
+      margin-top: 10px;
+    }
 
-.value {
-  font-weight:700;
-  letter-spacing:.3px;
-}
+    /* Wide layout */
+    @media (min-width: 880px){
+      .grid{
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items:start;
+      }
+    }
 
-footer {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background:rgba(11,18,32,.9);
-  border-top:1px solid var(--border);
-  padding:12px;
-}
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad);
+      box-shadow: var(--shadow);
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: var(--h2);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .hint{
+      margin-top: 8px;
+      color: var(--soft);
+      font-size: var(--small);
+    }
 
-footer .actions {
-  max-width:900px;
-  margin:auto;
-  grid-template-columns:1fr 1fr 1fr;
-}
-</style>
+    .hero{
+      display:flex;
+      gap: 14px;
+      align-items:stretch;
+      justify-content:space-between;
+      flex-wrap: wrap;
+    }
+    .hero .left{
+      min-width: 260px;
+      flex: 1 1 420px;
+    }
+    .hero .right{
+      min-width: 240px;
+      flex: 0 1 280px;
+      display:grid;
+      gap: 10px;
+      align-content:start;
+    }
+
+    .bigbtn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 14px 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--btn), rgba(255,255,255,0.06));
+      text-decoration:none;
+      font-weight: 760;
+      letter-spacing: 0.2px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .bigbtn:hover{ background: var(--btnHover); }
+    .bigbtn:active{ transform: translateY(1px); }
+
+    .bigbtn.accent{
+      border-color: rgba(85,214,255,0.45);
+      background: radial-gradient(800px 200px at 50% 0%, rgba(85,214,255,0.20), transparent 70%),
+                  linear-gradient(180deg, rgba(85,214,255,0.14), rgba(255,255,255,0.06));
+    }
+    .bigbtn.donate{
+      border-color: rgba(255,179,199,0.55);
+      background: radial-gradient(900px 240px at 50% 0%, rgba(255,179,199,0.22), transparent 70%),
+                  linear-gradient(180deg, rgba(255,179,199,0.14), rgba(255,255,255,0.06));
+    }
+
+    .subgrid{
+      display:grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 520px){
+      .subgrid{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .pillrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--muted);
+      font-size: var(--small);
+      font-weight: 650;
+    }
+
+    .infoRow{
+      display:grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .infoBox{
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .infoBox .label{
+      color: var(--muted);
+      font-size: var(--small);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .infoBox .value{
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: 0.2px;
+    }
+    .infoBox .link{
+      display:inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 750;
+      text-decoration:none;
+      border-bottom: 1px dashed rgba(85,214,255,0.55);
+    }
+
+    /* Bottom nav */
+    .nav{
+      position: fixed;
+      left: 0; right: 0;
+      bottom: 0;
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.22) 20%, rgba(0,0,0,0.55));
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .nav{
+      background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.82) 20%, rgba(255,255,255,0.92));
+    }
+    .navInner{
+      max-width: 980px;
+      margin: 0 auto;
+      display:flex;
+      gap: 10px;
+    }
+    .navbtn{
+      flex:1;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      padding: 14px 12px;
+      font-weight: 800;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+    }
+    .navbtn:hover{ background: var(--btnHover); }
+    .navbtn:active{ transform: translateY(1px); }
+
+    /* Modal */
+    .modalBack{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 999;
+    }
+    .modal{
+      width: min(720px, 100%);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg2), var(--bg));
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .modal h3{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .modal p{
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+    .modal .closeRow{
+      display:flex;
+      justify-content:flex-end;
+      margin-top: 12px;
+    }
+    .closeBtn{
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor:pointer;
+    }
+    .closeBtn:hover{ background: var(--btnHover); }
+
+    .footerNote{
+      margin-top: 12px;
+      color: var(--soft);
+      font-size: var(--small);
+      text-align:center;
+      padding: 6px 0 0;
+    }
+  </style>
 </head>
 
 <body>
+  <div class="wrap" id="home">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>HR</span></div>
+        <div style="min-width:0">
+          <h1>Holy Resurrection Serbian Orthodox Church</h1>
+          <p>Steubenville, Ohio • Divine Liturgy • Community</p>
+        </div>
+      </div>
 
-<header>
-  <h1>Holy Resurrection Serbian Orthodox Church</h1>
-  <div class="sub">Steubenville, Ohio • Divine Liturgy • Community</div>
-</header>
-
-<main>
-
-<section class="card">
-  <h2>Watch & Worship</h2>
-
-  <div class="actions">
-    <a class="btn primary"
-       href="https://www.facebook.com/HRSOCSteubenville"
-       target="_blank" rel="noreferrer">
-       ▶ Watch Live on Facebook
-    </a>
-
-    <a class="btn"
-       href="https://www.facebook.com/HRSOCSteubenville/videos"
-       target="_blank" rel="noreferrer">
-       🗂 Recent Services
-    </a>
-  </div>
-
-  <p class="label" style="margin-top:10px;">
-    Services are streamed on the church’s official Facebook page.
-  </p>
-</section>
-
-<section class="card">
-  <h2>Service Information</h2>
-
-  <div class="info-row">
-    <div>
-      <div class="label">Sunday Divine Liturgy</div>
-      <div class="value">10:00 AM</div>
+      <div class="controls">
+        <button class="toggle" id="themeBtn" title="Toggle light/dark">Light / Dark</button>
+      </div>
     </div>
-    <div class="label">Weekly</div>
-  </div>
 
-  <div class="info-row">
-    <div>
-      <div class="label">Address</div>
-      <div class="value">528 N 4th St, Steubenville, OH</div>
+    <div class="grid">
+      <!-- LEFT: Watch + Info -->
+      <div class="card" id="watch">
+        <h2>Watch & Worship</h2>
+
+        <div class="hero">
+          <div class="left">
+            <div class="subgrid">
+              <a class="bigbtn accent" id="watchLiveBtn" href="#" target="_blank" rel="noopener">
+                ▶ Watch Live on Facebook
+              </a>
+              <button class="bigbtn" id="recentBtn">
+                📁 Recent Services
+              </button>
+            </div>
+
+            <div class="hint">
+              Services are streamed on the church’s official Facebook page.
+              Tap “Watch Live” to open Facebook.
+            </div>
+
+            <div class="pillrow">
+              <div class="pill">Live: check at service time</div>
+              <div class="pill">Clear access for at-home viewing</div>
+            </div>
+          </div>
+
+          <div class="right">
+            <button class="bigbtn" id="serviceTimesBtn">🕯 Service Times</button>
+            <button class="bigbtn" id="contactBtn">☎ Contact</button>
+            <button class="bigbtn" id="eventsBtn">📅 Events</button>
+            <a class="bigbtn donate" id="donateBtn" href="#" target="_blank" rel="noopener">
+              ♥ Give / Donate
+            </a>
+          </div>
+        </div>
+
+        <div class="infoRow">
+          <div class="infoBox">
+            <div class="label">Sunday Divine Liturgy</div>
+            <div class="value">10:00 AM <span style="color:var(--muted); font-weight:700;">(Weekly)</span></div>
+          </div>
+
+          <div class="infoBox">
+            <div class="label">Address</div>
+            <div class="value">528 N 4th St, Steubenville, OH</div>
+            <a class="link" id="directionsLink" href="#" target="_blank" rel="noopener">Directions</a>
+          </div>
+
+          <div class="infoBox">
+            <div class="label">Call the Church</div>
+            <div class="value">(740) 282-4463</div>
+            <a class="link" id="callLink" href="tel:17402824463">Tap to call</a>
+          </div>
+        </div>
+
+        <div class="footerNote">
+          Built to feel simple: big buttons, clean cards, and no clutter.
+        </div>
+      </div>
+
+      <!-- RIGHT: Quick Actions -->
+      <div class="card" id="quick">
+        <h2>Quick Actions</h2>
+
+        <div class="infoBox">
+          <div class="label">This Week</div>
+          <div class="value" style="font-size:16px; font-weight:700; color:var(--muted);">
+            Tap “Events” for calendar details.
+          </div>
+        </div>
+
+        <div class="infoBox" style="margin-top:12px;">
+          <div class="label">Welcome Visitors</div>
+          <div class="value" style="font-size:16px; font-weight:700; color:var(--muted);">
+            New here? Join us in prayer and fellowship.
+          </div>
+        </div>
+
+        <div class="infoBox" style="margin-top:12px;">
+          <div class="label">Need Livestream Help?</div>
+          <div class="value" style="font-size:16px; font-weight:700; color:var(--muted);">
+            Use “Watch Live” — no hunting through posts.
+          </div>
+        </div>
+
+        <div class="infoBox" style="margin-top:12px;">
+          <div class="label">Website</div>
+          <div class="value" style="font-size:16px; font-weight:800;">
+            hrsoc-steubenville.org
+          </div>
+          <a class="link" id="orgLink" href="#" target="_blank" rel="noopener">Open site</a>
+        </div>
+      </div>
     </div>
-    <a class="label"
-       href="https://maps.google.com/?q=528%20N%204th%20St%20Steubenville%20OH"
-       target="_blank">Directions</a>
   </div>
 
-  <div class="info-row">
-    <div>
-      <div class="label">Phone</div>
-      <div class="value">(740) 282-4463</div>
+  <!-- Bottom navigation -->
+  <div class="nav">
+    <div class="navInner">
+      <button class="navbtn" id="navHome">Home</button>
+      <button class="navbtn" id="navWatch">Watch</button>
+      <button class="navbtn" id="navCall">Call</button>
     </div>
-    <div class="label">Office / Parish</div>
   </div>
-</section>
 
-<section class="card">
-  <h2>Quick Actions</h2>
+  <!-- Modal -->
+  <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Recent Services</h3>
+      <p id="modalText">
+        Facebook streams usually appear as “Live” posts.  
+        This button opens the church Facebook page, where you can tap the most recent video.
+      </p>
 
-  <div class="actions">
-    <button class="btn">📅 Events</button>
-    <button class="btn">☎ Contact</button>
-    <button class="btn danger">❤ Give / Donate</button>
+      <div class="subgrid" style="margin-top:10px;">
+        <a class="bigbtn accent" id="openFacebookBtn" href="#" target="_blank" rel="noopener">
+          Open Facebook Page
+        </a>
+        <a class="bigbtn" id="openReelsBtn" href="#" target="_blank" rel="noopener">
+          Open Reels / Videos
+        </a>
+      </div>
+
+      <div class="closeRow">
+        <button class="closeBtn" id="closeModal">Close</button>
+      </div>
+    </div>
   </div>
-</section>
 
-</main>
+  <script>
+    // ====== LINKS YOU CARE ABOUT (edit here, once) ======
+    const LINKS = {
+      facebookShare: "https://www.facebook.com/share/16fqzLTzyK/",
+      orgSite: "https://hrsoc-steubenville.org",
+      donate: "https://hrsoc-steubenville.org", // replace if they have a dedicated donate page
+      directions: "https://www.google.com/maps?q=528+N+4th+St,+Steubenville,+OH",
+      videosFallback: "https://www.facebook.com/share/16fqzLTzyK/" // if you find a better /videos link later, drop it here
+    };
 
-<footer>
-  <div class="actions">
-    <button class="btn">Home</button>
-    <a class="btn"
-       href="https://www.facebook.com/HRSOCSteubenville"
-       target="_blank">Watch</a>
-    <a class="btn" href="tel:+17402824463">Call</a>
-  </div>
-</footer>
+    // ====== Theme toggle (persisted) ======
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
 
+    function setTheme(mode){
+      if(mode === "light"){
+        root.setAttribute("data-theme", "light");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f7fb");
+      }else{
+        root.removeAttribute("data-theme");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0b1220");
+      }
+      localStorage.setItem("hrsoc_theme", mode);
+    }
+
+    const saved = localStorage.getItem("hrsoc_theme");
+    if(saved) setTheme(saved);
+
+    themeBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      setTheme(isLight ? "dark" : "light");
+    });
+
+    // ====== Wire up links/buttons ======
+    const watchLiveBtn = document.getElementById("watchLiveBtn");
+    const donateBtn = document.getElementById("donateBtn");
+    const directionsLink = document.getElementById("directionsLink");
+    const orgLink = document.getElementById("orgLink");
+
+    watchLiveBtn.href = LINKS.facebookShare;
+    donateBtn.href = LINKS.donate;
+    directionsLink.href = LINKS.directions;
+    orgLink.href = LINKS.orgSite;
+
+    // Modal logic
+    const modalBack = document.getElementById("modalBack");
+    const recentBtn = document.getElementById("recentBtn");
+    const openFacebookBtn = document.getElementById("openFacebookBtn");
+    const openReelsBtn = document.getElementById("openReelsBtn");
+    const closeModal = document.getElementById("closeModal");
+
+    openFacebookBtn.href = LINKS.facebookShare;
+    openReelsBtn.href = LINKS.videosFallback;
+
+    function openModal(){
+      modalBack.style.display = "flex";
+    }
+    function shutModal(){
+      modalBack.style.display = "none";
+    }
+
+    recentBtn.addEventListener("click", openModal);
+    closeModal.addEventListener("click", shutModal);
+    modalBack.addEventListener("click", (e) => {
+      if(e.target === modalBack) shutModal();
+    });
+
+    // Quick action popups (simple, clean)
+    function info(title, text){
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      openFacebookBtn.style.display = "none";
+      openReelsBtn.style.display = "none";
+      openModal();
+    }
+    function actions(title, text){
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      openFacebookBtn.style.display = "";
+      openReelsBtn.style.display = "";
+      openModal();
+    }
+
+    document.getElementById("serviceTimesBtn").addEventListener("click", () => {
+      info("Service Times", "Sunday Divine Liturgy: 10:00 AM (Weekly). If holiday schedules change, check the Facebook page for announcements.");
+    });
+
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      info("Contact", "Phone: (740) 282-4463. You can also message the church through Facebook.");
+    });
+
+    document.getElementById("eventsBtn").addEventListener("click", () => {
+      actions("Events", "Most churches post events on Facebook. Tap Open Facebook Page, then Events.");
+    });
+
+    // Bottom nav
+    document.getElementById("navHome").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("navWatch").addEventListener("click", () => {
+      document.getElementById("watch").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("navCall").addEventListener("click", () => {
+      window.location.href = "tel:17402824463";
+    });
+  </script>
 </body>
 </html>
